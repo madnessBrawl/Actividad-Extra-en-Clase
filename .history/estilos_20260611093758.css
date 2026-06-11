@@ -1,0 +1,23 @@
+/* Definición de variables globales para el Tema Claro (Por defecto) */
+:root {
+    --bg-color: #ffffff; /* Fondo claro */
+    --text-color: #333333; /* Texto oscuro */
+}
+
+/* Redefinición de variables cuando se activa el atributo Dark */
+[data-theme="dark"] {
+    --bg-color: #121212; /* Fondo oscuro */
+    --text-color: #f5f5f5; /* Texto claro */
+}
+
+/* Estilos adaptables para el cuerpo de la página */
+body {
+    background-color: var(--bg-color); /* Aplica color dinámico */
+    color: var(--text-color); /* Aplica texto dinámico */
+    font-family: sans-serif; /* Tipografía básica */
+    transition: background 0.3s ease; /* Transición suave de cambio */
+}
+
+/* Indicadores de red visuales */
+.badge-online { color: green; font-weight: bold; }
+.badge-offline { color: red; font-weight: bold; }
