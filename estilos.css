@@ -1,23 +1,349 @@
-/* Definición de variables globales para el Tema Claro (Por defecto) */
+/* ==========================================================================
+   VARIABLES GLOBALES Y CONFIGURACIÓN DE TEMAS (DÍA / NOCHE)
+   ========================================================================== */
+
+/* Variables para el Tema Claro (Por defecto) */
 :root {
-    --bg-color: #ffffff; /* Fondo claro */
-    --text-color: #333333; /* Texto oscuro */
+    --bg-principal: #ffffff; /* Fondo general de la página */
+    --bg-secundario: #f8f9fa; /* Fondo para secciones y tarjetas */
+    --texto-principal: #212529; /* Color de texto principal altamente legible */
+    --texto-secundario: #6c757d; /* Color para textos descriptivos o secundarios */
+    --color-acento: #0d6efd; /* Color azul para botones principales y CTA */
+    --color-acento-hover: #0b5ed7; /* Color azul más oscuro para estados interactivos */
+    --borde-color: #dee2e6; /* Color gris claro para separadores y bordes */
+    --sombra: rgba(0, 0, 0, 0.05); /* Sombra suave para dar profundidad */
 }
 
-/* Redefinición de variables cuando se activa el atributo Dark */
+/* Variables dinámicas para el Tema Oscuro (Modo Noche) */
 [data-theme="dark"] {
-    --bg-color: #121212; /* Fondo oscuro */
-    --text-color: #f5f5f5; /* Texto claro */
+    --bg-principal: #121212; /* Fondo oscuro absoluto */
+    --bg-secundario: #1e1e1e; /* Fondo gris oscuro para tarjetas y bloques */
+    --texto-principal: #f8f9fa; /* Texto claro de alta visibilidad */
+    --texto-secundario: #a0a0a0; /* Texto secundario atenuado */
+    --color-acento: #375a7f; /* Azul alternativo para modo oscuro */
+    --color-acento-hover: #2b4764; /* Azul oscuro interactivo */
+    --borde-color: #333333; /* Bordes oscuros integrados */
+    --sombra: rgba(0, 0, 0, 0.5); /* Sombra más pronunciada para fondos oscuros */
 }
 
-/* Estilos adaptables para el cuerpo de la página */
+/* Reset general de la página */
+* {
+    margin: 0; /* Elimina márgenes residuales del navegador */
+    padding: 0; /* Elimina rellenos residuales del navegador */
+    box-sizing: border-box; /* Garatiza que el ancho incluya bordes y rellenos */
+}
+
 body {
-    background-color: var(--bg-color); /* Aplica color dinámico */
-    color: var(--text-color); /* Aplica texto dinámico */
-    font-family: sans-serif; /* Tipografía básica */
-    transition: background 0.3s ease; /* Transición suave de cambio */
+    background-color: var(--bg-principal); /* Asigna fondo según el tema activo */
+    color: var(--texto-principal); /* Asigna color de texto según el tema activo */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Tipografía limpia */
+    line-height: 1.6; /* Espaciado entre líneas de texto para lectura cómoda */
+    transition: background-color 0.3s ease, color 0.3s ease; /* Transición suave de modo día/noche */
 }
 
-/* Indicadores de red visuales */
-.badge-online { color: green; font-weight: bold; }
-.badge-offline { color: red; font-weight: bold; }
+/* Separadores estéticos */
+hr {
+    border: 0; /* Remueve borde nativo */
+    height: 1px; /* Grosor de la línea */
+    background: var(--borde-color); /* Color adaptativo al tema */
+    margin: 40px 0; /* Espaciado vertical entre secciones */
+}
+
+/* ==========================================================================
+   BARRA SUPERIOR DINÁMICA (INDICADOR ONLINE/OFFLINE Y TEMA)
+   ========================================================================== */
+
+#top-bar {
+    display: flex; /* Alineación horizontal de elementos */
+    justify-content: space-between; /* Distribuye elementos a los extremos */
+    align-items: center; /* Centrado vertical de los componentes */
+    padding: 10px 5%; /* Margen interno perimetral */
+    background-color: var(--bg-secundario); /* Fondo diferenciado */
+    border-bottom: 1px solid var(--borde-color); /* Línea divisoria inferior */
+}
+
+/* Estados del indicador de red */
+.badge-online {
+    color: #198754; /* Color verde para estado conectado */
+    font-weight: bold; /* Resalta el texto */
+}
+
+.badge-offline {
+    color: #dc3545; /* Color rojo de alerta para modo desconectado */
+    font-weight: bold; /* Resalta el texto */
+}
+
+.btn-theme {
+    padding: 6px 12px; /* Tamaño del botón */
+    background-color: var(--bg-principal); /* Fondo inverso al contenedor */
+    color: var(--texto-principal); /* Color de texto adaptativo */
+    border: 1px solid var(--borde-color); /* Borde sutil */
+    border-radius: 4px; /* Esquinas ligeramente redondeadas */
+    cursor: pointer; /* Cambia el cursor para indicar clic */
+}
+
+/* ==========================================================================
+   HEADER Y NAVEGACIÓN
+   ========================================================================== */
+
+header {
+    display: flex; /* Distribución en línea */
+    justify-content: space-between; /* Elementos separados en extremos */
+    align-items: center; /* Centrado vertical */
+    padding: 20px 5%; /* Espaciado interno de la cabecera */
+}
+
+.logo {
+    font-size: 1.5rem; /* Tamaño destacado para la marca */
+    font-weight: bold; /* Grosor de letra ancho */
+    color: var(--color-acento); /* Color identificativo de la tienda */
+}
+
+.btn-nav {
+    display: inline-block; /* Permite aplicar márgenes e internos */
+    padding: 10px 20px; /* Relleno del botón */
+    background-color: var(--color-acento); /* Fondo con color de acento */
+    color: #ffffff; /* Texto blanco permanente */
+    text-decoration: none; /* Quita el subrayado de enlace */
+    border-radius: 5px; /* Bordes redondeados */
+    font-weight: 500; /* Grosor medio */
+    transition: background 0.2s ease; /* Suaviza el cambio de color al pasar el cursor */
+}
+
+.btn-nav:hover {
+    background-color: var(--color-acento-hover); /* Oscurece el botón al pasar el mouse */
+}
+
+/* ==========================================================================
+   SECCIÓN 1: BANNER PRINCIPAL (HERO)
+   ========================================================================== */
+
+.hero-banner {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://picsum.photos/1920/1080?ecommerce') no-repeat center center/cover; /* Fondo oscuro simulado e imagen inspiradora */
+    height: 70vh; /* Altura equivalente al 70% de la pantalla */
+    display: flex; /* Habilita cajas flexibles */
+    justify-content: center; /* Centra el contenido horizontalmente */
+    align-items: center; /* Centra el contenido verticalmente */
+    text-align: center; /* Centra las líneas de texto */
+    padding: 0 20px; /* Evita que el texto toque los bordes en móviles */
+}
+
+.hero-content h1 {
+    color: #ffffff; /* Texto blanco para resaltar sobre el fondo */
+    font-size: 3rem; /* Tamaño de tipografía masivo de alto impacto */
+    margin-bottom: 20px; /* Separación con el párrafo inferior */
+}
+
+.hero-content p {
+    color: #f8f9fa; /* Texto ligeramente gris claro */
+    font-size: 1.25rem; /* Tamaño de subtítulo */
+    margin-bottom: 30px; /* Separación con el botón CTA */
+}
+
+.btn-cta {
+    display: inline-block; /* Comportamiento de botón */
+    padding: 15px 35px; /* Relleno amplio para visibilidad */
+    background-color: #ffc107; /* Color amarillo llamativo destacado */
+    color: #212529; /* Texto oscuro para contraste */
+    font-size: 1.2rem; /* Texto legible */
+    font-weight: bold; /* Resalta importancia de acción */
+    text-decoration: none; /* Elimina subrayado */
+    border-radius: 5px; /* Bordes suaves */
+    box-shadow: 0 4px 6px var(--sombra); /* Sombra de elevación */
+    transition: transform 0.2s ease; /* Prepara animación de tamaño */
+}
+
+.btn-cta:hover {
+    transform: scale(1.05); /* Crece sutilmente al pasar el mouse */
+}
+
+/* ==========================================================================
+   SECCIÓN 2: PILARES Y BENEFICIOS
+   ========================================================================== */
+
+.benefits-grid {
+    padding: 20px 5%; /* Separación perimetral */
+    text-align: center; /* Centra el título de sección */
+}
+
+.benefits-grid h2, .featured-products h2, .testimonials h2, .newsletter h2 {
+    font-size: 2rem; /* Tamaño estándar de encabezados h2 */
+    margin-bottom: 30px; /* Separación del título con las cuadrículas */
+}
+
+.grid-container {
+    display: grid; /* Activa la cuadrícula CSS */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Columnas responsivas automáticas */
+    gap: 30px; /* Espacio de separación entre tarjetas */
+}
+
+.benefit-card {
+    background-color: var(--bg-secundario); /* Fondo adaptativo de tarjeta */
+    padding: 30px; /* Relleno interno */
+    border-radius: 8px; /* Redondeado de esquinas */
+    border: 1px solid var(--borde-color); /* Delimitador físico */
+    box-shadow: 0 2px 4px var(--sombra); /* Sombra interna */
+}
+
+.benefit-card .icon {
+    font-size: 3rem; /* Iconos grandes basados en Emojis */
+    display: block; /* Salto de línea automático */
+    margin-bottom: 15px; /* Separación inferior */
+}
+
+.benefit-card h3 {
+    margin-bottom: 10px; /* Separación del título con la descripción */
+}
+
+.benefit-card p {
+    color: var(--texto-secundario); /* Color atenuado para jerarquía visual */
+}
+
+/* ==========================================================================
+   SECCIÓN 3: PRODUCTOS DESTACADOS
+   ========================================================================== */
+
+.featured-products {
+    padding: 20px 5%; /* Relleno lateral y vertical */
+    text-align: center; /* Centra títulos */
+}
+
+.products-mini-grid {
+    display: grid; /* Cuadrícula */
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Responsivo para 3-4 productos */
+    gap: 20px; /* Espaciado entre productos */
+    margin-top: 30px; /* Separación superior */
+}
+
+/* Tarjeta de producto inyectada dinámicamente */
+.product-card {
+    background-color: var(--bg-principal); /* Fondo */
+    border: 1px solid var(--borde-color); /* Borde */
+    border-radius: 8px; /* Bordes redondeados */
+    padding: 15px; /* Relleno */
+    text-align: center; /* Centra textos e imágenes */
+    box-shadow: 0 2px 5px var(--sombra); /* Sombra */
+}
+
+.prod-img {
+    max-width: 100%; /* Evita desbordamiento horizontal */
+    height: 150px; /* Altura fija para consistencia visual */
+    object-fit: contain; /* Ajusta la imagen sin deformarla */
+    margin-bottom: 15px; /* Separación inferior */
+}
+
+.product-card h3 {
+    font-size: 1rem; /* Tamaño compacto para títulos de productos */
+    margin-bottom: 10px; /* Separación inferior */
+    white-space: nowrap; /* Evita múltiples líneas */
+    overflow: hidden; /* Oculta desbordes */
+    text-overflow: ellipsis; /* Añade puntos suspensivos si es largo */
+}
+
+.price {
+    font-weight: bold; /* Resalta el costo */
+    color: var(--color-acento); /* Color representativo */
+    margin-bottom: 10px; /* Margen inferior */
+}
+
+/* ==========================================================================
+   SECCIÓN 4: TESTIMONIOS / RESEÑAS
+   ========================================================================== */
+
+.testimonials {
+    padding: 20px 5%; /* Relleno de sección */
+    text-align: center; /* Centra textos */
+}
+
+.testimonials-container {
+    display: flex; /* Distribución en contenedores flexibles */
+    flex-wrap: wrap; /* Permite saltos de línea si no caben en pantalla */
+    justify-content: center; /* Centrado de bloques */
+    gap: 20px; /* Espaciado de separación */
+}
+
+.testimonial-card {
+    background-color: var(--bg-secundario); /* Fondo */
+    padding: 20px; /* Relleno */
+    border-left: 5px solid var(--color-acento); /* Detalle estético lateral */
+    max-width: 450px; /* Ancho máximo por opinión */
+    text-align: left; /* Lectura natural a la izquierda */
+    border-radius: 0 8px 8px 0; /* Redondeado exceptuando la barra de acento */
+}
+
+.testimonial-card cite {
+    display: block; /* Separa el autor de la cita */
+    margin-top: 10px; /* Espaciado superior */
+    font-weight: bold; /* Resalta el nombre */
+    color: var(--texto-secundario); /* Color atenuado */
+}
+
+/* ==========================================================================
+   SECCIÓN 5: NEWSLETTER / CAPTURA
+   ========================================================================== */
+
+.newsletter {
+    padding: 40px 5%; /* Espaciado vertical mayor para impacto */
+    text-align: center; /* Centrado general */
+    background-color: var(--bg-secundario); /* Fondo unificado */
+}
+
+#newsletter-form {
+    display: flex; /* Entrada y botón en la misma línea */
+    justify-content: center; /* Centra el formulario */
+    margin-top: 20px; /* Separación superior */
+    flex-wrap: wrap; /* Soporte nativo para móviles */
+    gap: 10px; /* Separación entre input y botón */
+}
+
+#news-email {
+    padding: 12px 20px; /* Relleno interno cómodo */
+    width: 300px; /* Ancho base del campo de texto */
+    max-width: 100%; /* Flexible en pantallas pequeñas */
+    border: 1px solid var(--borde-color); /* Borde sutil */
+    border-radius: 4px; /* Esquinas redondeadas */
+    background-color: var(--bg-principal); /* Fondo reactivo */
+    color: var(--texto-principal); /* Texto reactivo */
+}
+
+.btn-submit {
+    padding: 12px 25px; /* Relleno del botón */
+    background-color: var(--color-acento); /* Fondo */
+    color: #ffffff; /* Texto blanco fijo */
+    border: none; /* Elimina borde por defecto */
+    border-radius: 4px; /* Esquinas redondeadas */
+    cursor: pointer; /* Cursor de interacción */
+    font-weight: bold; /* Texto en negrita */
+}
+
+.btn-submit:hover {
+    background-color: var(--color-acento-hover); /* Cambio interactivo de color */
+}
+
+/* ==========================================================================
+   FOOTER (PIE DE PÁGINA)
+   ========================================================================== */
+
+footer {
+    background-color: var(--bg-principal); /* Fondo del pie */
+    padding: 30px 5%; /* Relleno */
+    text-align: center; /* Centrado */
+    border-top: 1px solid var(--borde-color); /* Línea divisoria superior */
+    font-size: 0.9rem; /* Texto compacto */
+    color: var(--texto-secundario); /* Color atenuado */
+}
+
+.footer-links a {
+    color: var(--color-acento); /* Enlaces con color destacado */
+    text-decoration: none; /* Sin subrayado */
+    margin: 0 10px; /* Separación entre enlaces */
+}
+
+.footer-links a:hover {
+    text-decoration: underline; /* Muestra subrayado en hover para indicar enlace */
+}
+
+.social-mock {
+    margin: 15px 0; /* Separación vertical */
+    font-weight: 500; /* Grosor de fuente medio */
+}

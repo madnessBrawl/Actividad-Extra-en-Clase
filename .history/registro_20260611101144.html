@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>E-Commerce Offline - Registro de Usuario</title>
+    <link rel="stylesheet" href="css/estilos-registro.css">
+</head>
+<body>
+
+    <div id="top-bar">
+        <span id="network-indicator" class="badge-online">Verificando conexión...</span>
+        <button id="theme-toggle" class="btn-theme">🌓 Cambiar Modo</button>
+    </div>
+
+    <header>
+        <nav>
+            <a href="inicio-sesion.html" class="btn-back">⬅ Volver al Login</a>
+        </nav>
+    </header>
+
+    <main class="auth-container">
+
+        <section class="auth-card">
+            <h2>Crear una Cuenta Nueva</h2>
+            <p>Ingresa tus datos para registrarte en el sistema local.</p>
+            
+            <form id="register-form">
+                <label for="reg-email">Correo Electrónico:</label>
+                <input type="email" id="reg-email" required placeholder="tu-correo@ejemplo.com">
+
+                <label for="reg-password">Contraseña:</label>
+                <input type="password" id="reg-password" required placeholder="Mínimo 6 caracteres">
+
+                <label for="reg-role">Selecciona tu Rol en la Tienda:</label>
+                <select id="reg-role" required>
+                    <option value="client">Cliente (Catálogo y Compras)</option>
+                    <option value="admin">Administrador (Gestión de Inventario)</option>
+                </select>
+
+                <button type="submit" class="btn-auth">Registrarme Ahora</button>
+            </form>
+            
+            <p class="switch-view">¿Ya tienes una cuenta? <a href="inicio-sesion.html">Inicia sesión aquí</a></p>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

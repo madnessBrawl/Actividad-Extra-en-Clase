@@ -1,0 +1,176 @@
+/* ==========================================================================
+   CONFIGURACIÓN DE VARIABLES Y TEMAS DINÁMICOS
+   ========================================================================== */
+
+/* Paleta para Tema Claro (Predeterminado) */
+:root {
+    --bg-pantalla: #edf2f7; /* Gris claro de fondo general */
+    --bg-tarjeta: #ffffff; /* Blanco limpio para el contenedor del formulario */
+    --texto-enfocado: #2d3748; /* Texto oscuro de alta visibilidad */
+    --texto-atenuado: #4a5568; /* Texto gris intermedio para descripciones */
+    --color-marca: #3182ce; /* Azul para botones y componentes de la marca */
+    --color-marca-hover: #2b6cb0; /* Azul oscuro para interacciones */
+    --borde: #cbd5e0; /* Gris suave para separadores */
+    --sombra: rgba(0, 0, 0, 0.08); /* Sombra difuminada de profundidad */
+}
+
+/* Paleta para Tema Oscuro (Modo Noche) */
+[data-theme="dark"] {
+    --bg-pantalla: #1a202c; /* Fondo gris oscuro absoluto */
+    --bg-tarjeta: #2d3748; /* Tarjeta gris pizarra */
+    --texto-enfocado: #f7fafc; /* Letras claras de alto contraste */
+    --texto-atenuado: #a0aec0; /* Descripciones gris suave */
+    --color-marca: #63b3ed; /* Azul claro brillante */
+    --color-marca-hover: #4299e1; /* Reacción azul intermedia */
+    --borde: #4a5568; /* Bordes oscuros integrados */
+    --sombra: rgba(0, 0, 0, 0.3); /* Sombra reforzada */
+}
+
+/* Reset de márgenes y tamaños responsivos */
+* {
+    margin: 0; /* Elimina márgenes por defecto */
+    padding: 0; /* Elimina rellenos por defecto */
+    box-sizing: border-box; /* Incluye bordes en cálculo de tamaño */
+}
+
+body {
+    background-color: var(--bg-pantalla); /* Aplica fondo del tema activo */
+    color: var(--texto-enfocado); /* Aplica color de texto del tema activo */
+    font-family: system-ui, -apple-system, sans-serif; /* Tipografía limpia del sistema */
+    min-height: 100vh; /* Fuerza al cuerpo a medir el alto total de pantalla */
+    transition: background-color 0.3s, color 0.3s; /* Transición para cambios de tema */
+}
+
+/* ==========================================================================
+   BARRA SUPERIOR GLOBAL Y CABECERA
+   ========================================================================== */
+
+#top-bar {
+    display: flex; /* Alineación horizontal de utilidades */
+    justify-content: space-between; /* Distribuye elementos a los extremos */
+    align-items: center; /* Centra los componentes verticalmente */
+    padding: 12px 6%; /* Relleno perimetral interno */
+    background-color: var(--bg-tarjeta); /* Color del bloque superior */
+    border-bottom: 1px solid var(--borde); /* Línea inferior sutil */
+}
+
+.badge-online { color: #38a169; font-weight: bold; } /* Texto verde Online */
+.badge-offline { color: #e53e3e; font-weight: bold; } /* Texto rojo Offline */
+
+.btn-theme {
+    padding: 6px 12px; /* Margen interno del botón */
+    background-color: var(--bg-pantalla); /* Fondo adaptado */
+    color: var(--texto-enfocado); /* Texto del botón adaptado */
+    border: 1px solid var(--borde); /* Delimitador externo */
+    border-radius: 4px; /* Esquinas ligeramente redondeadas */
+    cursor: pointer; /* Cambia cursor para simular clic */
+}
+
+header {
+    padding: 20px 6%; /* Separación superior del botón de regreso */
+}
+
+.btn-back {
+    color: var(--color-marca); /* Enlace con el color de la tienda */
+    text-decoration: none; /* Remueve el subrayado clásico */
+    font-weight: 500; /* Grosor intermedio de letra */
+}
+
+.btn-back:hover {
+    text-decoration: underline; /* Agrega subrayado al pasar el mouse */
+}
+
+/* ==========================================================================
+   CONTENEDOR Y TARJETA CENTRAL DE REGISTRO
+   ========================================================================== */
+
+.auth-container {
+    display: flex; /* Habilita flexbox para centrado */
+    justify-content: center; /* Centra horizontalmente la tarjeta */
+    align-items: center; /* Centra verticalmente la tarjeta */
+    padding: 20px; /* Separación de seguridad para pantallas pequeñas */
+}
+
+.auth-card {
+    background-color: var(--bg-tarjeta); /* Fondo reactivo de la tarjeta */
+    padding: 35px; /* Amplitud interna protectora */
+    border-radius: 10px; /* Redondeado de esquinas */
+    box-shadow: 0 8px 20px var(--sombra); /* Sombra perimetral */
+    border: 1px solid var(--borde); /* Delimitador físico */
+    width: 100%; /* Ancho flexible adaptativo */
+    max-width: 440px; /* Dimensión máxima para evitar deformación */
+}
+
+.auth-card h2 {
+    margin-bottom: 10px; /* Distancia con el texto inferior */
+    font-size: 1.6rem; /* Tamaño destacado */
+    text-align: center; /* Centrado de título */
+}
+
+.auth-card p {
+    font-size: 0.95rem; /* Lectura cómoda */
+    color: var(--texto-atenuado); /* Color atenuado para descripción */
+    text-align: center; /* Centrado */
+    margin-bottom: 25px; /* Distancia con los campos del formulario */
+}
+
+/* ==========================================================================
+   ELEMENTOS INTERNOS DEL FORMULARIO
+   ========================================================================== */
+
+form {
+    display: flex; /* Apilado flexible */
+    flex-direction: column; /* Organiza elementos de arriba hacia abajo */
+}
+
+label {
+    margin-bottom: 6px; /* Distancia con su respectivo input */
+    font-size: 0.9rem; /* Letras ligeramente más compactas */
+    font-weight: 500; /* Resalta levemente la etiqueta */
+}
+
+input, select {
+    padding: 11px; /* Espaciado interno cómodo para escritura */
+    margin-bottom: 20px; /* Separación entre entradas consecutivas */
+    border: 1px solid var(--borde); /* Borde claro adaptivo */
+    border-radius: 5px; /* Suavizado de bordes */
+    background-color: var(--bg-pantalla); /* Fondo reactivo al modo de pantalla */
+    color: var(--texto-enfocado); /* Texto reactivo al modo de pantalla */
+    font-size: 1rem; /* Tamaño de letra estándar */
+    outline: none; /* Remueve aro azul predeterminado del navegador */
+}
+
+input:focus, select:focus {
+    border-color: var(--color-marca); /* Pinta el borde al enfocar la entrada */
+}
+
+.btn-auth {
+    padding: 12px; /* Margen interno del botón de envío */
+    background-color: var(--color-marca); /* Color sólido de acción */
+    color: #ffffff; /* Letras blancas estables */
+    border: none; /* Elimina bordes predeterminados */
+    border-radius: 5px; /* Redondeado coordinado con inputs */
+    font-size: 1rem; /* Texto legible */
+    font-weight: bold; /* Destaca el botón */
+    cursor: pointer; /* Cursor interactivo */
+    transition: background-color 0.2s; /* Transición fluida */
+}
+
+.btn-auth:hover {
+    background-color: var(--color-marca-hover); /* Reacción interactiva al pasar mouse */
+}
+
+.switch-view {
+    margin-top: 20px; /* Separación con el botón superior */
+    margin-bottom: 0; /* Quita margen inferior sobrante */
+}
+
+.switch-view a {
+    color: var(--color-marca); /* Color destacado para el link alternativo */
+    text-decoration: none; /* Quita subrayado */
+    font-weight: 600; /* Hace el texto más visible */
+}
+
+.switch-view a:hover {
+    text-decoration: underline; /* Añade subrayado interactivo */
+}

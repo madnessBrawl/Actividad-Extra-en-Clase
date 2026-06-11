@@ -67,10 +67,73 @@ function routePageLogic() {
         initLandingPage();
     } else if (path.includes('inicio-sesion.html')) {
         initAuthPage();
+    } else if (path.includes('registro.html')) {
+        initRegistroPage(); // Nueva ruta independiente para Registro
+    } else if (path.includes('recuperarClave.html')) {
+        initRecuperarClavePage(); // Nueva ruta independiente para Recuperación
     } else if (path.includes('dashboard.html')) {
         initDashboardPage();
     } else if (path.includes('administracion.html')) {
         initAdminPage();
+    }
+}
+
+// ==========================================
+// CONTROL INDEPENDIENTE: PÁGINA DE REGISTRO
+// ==========================================
+function initRegistroPage() {
+    console.log("Cargando lógica de la página de Registro...");
+    const registerForm = document.getElementById('register-form');
+
+    if (registerForm) {
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            const role = document.getElementById('reg-role').value;
+
+            let users = JSON.parse(localStorage.getItem('users')) || [];
+            
+            if (users.find(u => u.email === email)) {
+                alert('Este correo electrónico ya se encuentra registrado localmente.');
+                return;
+            }
+
+            // Guardar usuario estructurado en localStorage [cite: 17, 18, 21]
+            users.push({ email, password, role, name: 'Usuario Nuevo', avatar: '', address: '' });
+            localStorage.setItem('users', JSON.stringify(users));
+            alert('¡Registro exitoso! Serás redirigido a la página de inicio de sesión.');
+            window.location.href = 'inicio-sesion.html'; // Despacha al login automáticamente
+        });
+    }
+}
+
+// ==========================================
+// CONTROL INDEPENDIENTE: PÁGINA DE RECUPERACIÓN
+// ==========================================
+function initRecuperarClavePage() {
+    console.log("Cargando lógica de la página de Recuperación...");
+    const recoveryForm = document.getElementById('recovery-form');
+    const resultBox = document.getElementById('recovery-result');
+
+    if (recoveryForm && resultBox) {
+        recoveryForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('recovery-email').value;
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            
+            // Busca la existencia de la cuenta en el almacenamiento local 
+            const user = users.find(u => u.email === email);
+
+            if (user) {
+                // Muestra de manera estética la clave simulando la recuperación [cite: 20]
+                resultBox.innerHTML = `<strong>Cuenta encontrada.</strong><br>Tu contraseña registrada es: <span style="font-family: monospace; font-size:1.1rem;">${user.password}</span>`;
+                resultBox.classList.remove('hidden'); // Remueve la clase invisible
+            } else {
+                alert('No se encontró ningún usuario registrado con ese correo electrónico.');
+                resultBox.classList.add('hidden'); // Oculta si hay fallos previos
+            }
+        });
     }
 }
 

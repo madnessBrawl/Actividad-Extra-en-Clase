@@ -1,0 +1,201 @@
+/* ==========================================================================
+   CONFIGURACIÓN DE VARIABLES Y TEMAS DINÁMICOS
+   ========================================================================== */
+
+/* Paleta para Tema Claro (Predeterminado) */
+:root {
+    --bg-pantalla: #f7fafc; /* Fondo gris claro suave */
+    --bg-tarjeta: #ffffff; /* Fondo blanco para la tarjeta */
+    --texto-enfocado: #1a202c; /* Texto oscuro principal */
+    --texto-atenuado: #718096; /* Texto atenuado descriptivo */
+    --color-marca: #b7791f; /* Color ocre/dorado corporativo para recuperación */
+    --color-marca-hover: #975a16; /* Ocre oscuro para interacciones */
+    --borde: #e2e8f0; /* Separadores gris claro */
+    --bg-exito: #f0fff4; /* Fondo verde claro para el cuadro de resultado */
+    --texto-exito: #22543d; /* Texto verde oscuro legible para la contraseña revelada */
+    --sombra: rgba(0, 0, 0, 0.05); /* Sombra sutil */
+}
+
+/* Paleta para Tema Oscuro (Modo Noche) */
+[data-theme="dark"] {
+    --bg-pantalla: #0f172a; /* Fondo azul noche oscuro */
+    --bg-tarjeta: #1e293b; /* Tarjeta gris azulado pizarra */
+    --texto-enfocado: #f8fafc; /* Texto claro */
+    --texto-atenuado: #94a3b8; /* Descripciones atenuadas */
+    --color-marca: #f6ad55; /* Naranja/Dorado brillante */
+    --color-marca-hover: #ed8936; /* Naranja interactivo */
+    --borde: #334155; /* Bordes oscuros */
+    --bg-exito: #1c3d27; /* Verde oscuro opaco para fondo de resultado */
+    --texto-exito: #9ae6b4; /* Verde claro de alto contraste para el texto */
+    --sombra: rgba(0, 0, 0, 0.4); /* Sombra reforzada */
+}
+
+/* Reset general coordinado */
+* {
+    margin: 0; /* Remueve márgenes */
+    padding: 0; /* Remueve rellenos */
+    box-sizing: border-box; /* Control de dimensiones exacto */
+}
+
+body {
+    background-color: var(--bg-pantalla); /* Aplica fondo activo */
+    color: var(--texto-enfocado); /* Aplica texto activo */
+    font-family: system-ui, sans-serif; /* Tipografía limpia */
+    min-height: 100vh; /* Alto total de pantalla */
+    transition: background-color 0.3s, color 0.3s; /* Animación de cambio de tema */
+}
+
+/* ==========================================================================
+   BARRA SUPERIOR GLOBAL Y CABECERA
+   ========================================================================== */
+
+#top-bar {
+    display: flex; /* Distribución lineal */
+    justify-content: space-between; /* Elementos distribuidos a los extremos */
+    align-items: center; /* Centrado vertical */
+    padding: 12px 6%; /* Relleno perimetral */
+    background-color: var(--bg-tarjeta); /* Fondo del bloque superior */
+    border-bottom: 1px solid var(--borde); /* Línea divisoria */
+}
+
+.badge-online { color: #38a169; font-weight: bold; } /* Indicador Online */
+.badge-offline { color: #e53e3e; font-weight: bold; } /* Indicador Offline */
+
+.btn-theme {
+    padding: 6px 12px; /* Margen interno */
+    background-color: var(--bg-pantalla); /* Fondo adaptado */
+    color: var(--texto-enfocado); /* Texto adaptado */
+    border: 1px solid var(--borde); /* Borde sutil */
+    border-radius: 4px; /* Redondeado suave */
+    cursor: pointer; /* Símbolo de clic */
+}
+
+header {
+    padding: 20px 6%; /* Separación del botón de regreso */
+}
+
+.btn-back {
+    color: var(--color-marca); /* Aplica color de la marca al link */
+    text-decoration: none; /* Quita subrayado */
+    font-weight: 500; /* Grosor de letra */
+}
+
+.btn-back:hover {
+    text-decoration: underline; /* Subrayado informativo */
+}
+
+/* ==========================================================================
+   INTERRUPTOR CRUCIAL: OCULTAMIENTO DINÁMICO (JAVASCRIPT)
+   ========================================================================== */
+
+.hidden {
+    display: none !important; /* Fuerza el ocultamiento completo del elemento en pantalla */
+}
+
+/* ==========================================================================
+   CONTENEDOR Y TARJETA CENTRAL DE RECUPERACIÓN
+   ========================================================================== */
+
+.auth-container {
+    display: flex; /* Habilita flexbox */
+    justify-content: center; /* Centra horizontalmente */
+    align-items: center; /* Centra verticalmente */
+    padding: 20px; /* Protección responsiva para móviles */
+}
+
+.auth-card {
+    background-color: var(--bg-tarjeta); /* Fondo reactivo de tarjeta */
+    padding: 35px; /* Amplitud interna */
+    border-radius: 10px; /* Redondeado suave */
+    box-shadow: 0 8px 20px var(--sombra); /* Sombra envolvente */
+    border: 1px solid var(--borde); /* Borde delimitador */
+    width: 100%; /* Flexible */
+    max-width: 440px; /* Límite de ancho */
+}
+
+.auth-card h2 {
+    margin-bottom: 10px; /* Distancia inferior */
+    font-size: 1.6rem; /* Destacado intermedio */
+    text-align: center; /* Centrado de título */
+}
+
+.auth-card p {
+    font-size: 0.95rem; /* Lectura fluida */
+    color: var(--texto-atenuado); /* Color gris de descripción */
+    text-align: center; /* Centrado */
+    margin-bottom: 25px; /* Distancia con el input */
+}
+
+/* ==========================================================================
+   ELEMENTOS INTERNOS DEL FORMULARIO Y ALERTAS DINÁMICAS
+   ========================================================================== */
+
+form {
+    display: flex; /* Organización lineal vertical */
+    flex-direction: column; /* Apila elementos hacia abajo */
+}
+
+label {
+    margin-bottom: 6px; /* Distancia con el input */
+    font-size: 0.9rem; /* Compacto */
+    font-weight: 500; /* Seminegrita */
+}
+
+input {
+    padding: 11px; /* Espacio para escribir cómodamente */
+    margin-bottom: 20px; /* Separación inferior */
+    border: 1px solid var(--borde); /* Borde claro adaptivo */
+    border-radius: 5px; /* Redondeado sutil */
+    background-color: var(--bg-pantalla); /* Fondo adaptado */
+    color: var(--texto-enfocado); /* Texto adaptado */
+    font-size: 1rem; /* Estándar */
+    outline: none; /* Elimina aro del navegador */
+}
+
+input:focus {
+    border-color: var(--color-marca); /* Destaca la entrada activa pintando el borde */
+}
+
+.btn-auth {
+    padding: 12px; /* Margen interno del botón */
+    background-color: var(--color-marca); /* Color sólido de acción */
+    color: #ffffff; /* Letras blancas fijas */
+    border: none; /* Elimina bordes por defecto */
+    border-radius: 5px; /* Redondeado coordinado */
+    font-size: 1rem; /* Legible */
+    font-weight: bold; /* Destaca importancia */
+    cursor: pointer; /* Mano de interacción */
+    transition: background-color 0.2s; /* Suavizado */
+}
+
+.btn-auth:hover {
+    background-color: var(--color-marca-hover); /* Reacción al pasar mouse */
+}
+
+/* Caja de alerta inyectada dinámicamente por JavaScript al encontrar la clave */
+.result-box {
+    margin-top: 20px; /* Separación con el formulario */
+    padding: 15px; /* Relleno interno de resguardo */
+    border-radius: 5px; /* Esquinas redondeadas */
+    background-color: var(--bg-exito); /* Fondo verde adaptativo */
+    color: var(--texto-exito); /* Letras verdes legibles */
+    font-size: 0.95rem; /* Lectura compacta */
+    text-align: center; /* Centrado */
+    border: 1px solid rgba(0,0,0,0.05); /* Delimitador extra sutil */
+}
+
+.switch-view {
+    margin-top: 25px; /* Distancia superior */
+    margin-bottom: 0; /* Quita excedentes */
+    text-align: center; /* Centrado de enlace */
+}
+
+.switch-view a {
+    color: var(--color-marca); /* Color del link de retorno */
+    text-decoration: none; /* Quita subrayado */
+    font-weight: 600; /* Resalta el enlace */
+}
+
+.switch-view a:hover {
+    text-decoration: underline; /* Feedback visual */
+}

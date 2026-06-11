@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>E-Commerce Offline - Restablecer Contraseña</title>
+    <link rel="stylesheet" href="css/estilos-recuperarClave.css">
+</head>
+<body>
+
+    <div id="top-bar">
+        <span id="network-indicator" class="badge-online">Verificando conexión...</span>
+        <button id="theme-toggle" class="btn-theme">🌓 Cambiar Modo</button>
+    </div>
+
+    <header>
+        <nav>
+            <a href="inicio-sesion.html" class="btn-back">⬅ Volver al Login</a>
+        </nav>
+    </header>
+
+    <main class="auth-container">
+
+        <section class="auth-card">
+            <h2>¿Olvidaste tu Contraseña?</h2>
+            <p>Ingresa tu correo registrado. El sistema verificará tu cuenta en la base de datos local para mostrar tu clave.</p>
+            
+            <form id="recovery-form">
+                <label for="recovery-email">Correo Electrónico Registrado:</label>
+                <input type="email" id="recovery-email" required placeholder="correo@ejemplo.com">
+
+                <button type="submit" class="btn-auth">Recuperar Mi Clave</button>
+            </form>
+
+            <div id="recovery-result" class="result-box hidden"></div>
+            
+            <p class="switch-view"><a href="inicio-sesion.html">Regresar al Inicio de Sesión</a></p>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

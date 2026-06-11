@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Acceso y Perfil de Usuario</title>
+        <!-- Vinculación con los estilos específicos de la página de inicio de sesión -->
+        <link rel="stylesheet" href="estilos-inicioSesion.css">
+    </head>
+    <body>
+
+        <!-- Barra de utilidades superiores idéntica a la página principal -->
+        <div id="top-bar">
+            <span id="network-indicator" class="badge-online">Verificando conexión...</span>
+            <button id="theme-toggle" class="btn-theme">🌓 Cambiar Modo</button>
+        </div>
+
+        <!-- Botón de retorno rápido a la Landing Page -->
+        <header>
+            <nav>
+                <a href="index.html" class="btn-back">⬅ Volver al Inicio</a>
+            </nav>
+        </header>
+
+        <main class="auth-container">
+
+            <!-- BLOQUE A: Formulario de Inicio de Sesión (Login) -->
+            <section id="login-section" class="auth-card">
+                <h2>Iniciar Sesión</h2>
+                <form id="login-form">
+                    <label for="login-email">Correo Electrónico:</label>
+                    <input type="email" id="login-email" required placeholder="correo@ejemplo.com">
+
+                    <label for="login-password">Contraseña:</label>
+                    <input type="password" id="login-password" required placeholder="••••••••">
+
+                    <!-- Botón para ejecutar la validación de credenciales -->
+                    <button type="submit" class="btn-auth">Ingresar</button>
+                </form>
+                <!-- Enlaces de navegación interna controlados por JS -->
+                <p>¿No tienes cuenta? <a href="registro.html " id="go-to-register">Regístrate aquí</a></p>
+                <p><a href="#" id="go-to-recovery">¿Olvidaste tu contraseña?</a></p>
+            </section>
+
+            <!-- BLOQUE B: Formulario de Registro de Nuevos Usuarios -->
+            <section id="register-section" class="auth-card hidden">
+                <h2>Crear Cuenta</h2>
+                <form id="register-form">
+                    <label for="reg-email">Correo Electrónico:</label>
+                    <input type="email" id="reg-email" required placeholder="tu-correo@ejemplo.com">
+
+                    <label for="reg-password">Contraseña:</label>
+                    <input type="password" id="reg-password" required placeholder="Mínimo 6 caracteres">
+
+                    <!-- Selector crucial para la asignación de Roles del Sistema (Cliente o Admin) -->
+                    <label for="reg-role">Tipo de Cuenta (Rol):</label>
+                    <select id="reg-role" required>
+                        <option value="client">Cliente Standard</option>
+                        <option value="admin">Administrador de Inventario</option>
+                    </select>
+
+                    <!-- Botón para persistir el nuevo registro en LocalStorage -->
+                    <button type="submit" class="btn-auth">Registrarme</button>
+                </form>
+                <p>¿Ya tienes cuenta? <a href="#    " id="go-to-login">Inicia sesión</a></p>
+            </section>
+
+            <!-- BLOQUE C: Flujo para la Recuperación de Contraseñas -->
+            <section id="recovery-section" class="auth-card hidden">
+                <h2>Restablecer Contraseña</h2>
+                <p>Ingresa tu correo y te mostraremos simuladamente tu clave almacenada localmente.</p>
+                <form id="recovery-form">
+                    <label for="recovery-email">Correo Registrado:</label>
+                    <input type="email" id="recovery-email" required placeholder="correo@ejemplo.com">
+                    
+                    <!-- Botón para ejecutar el flujo de simulación de recuperación -->
+                    <button type="submit" class="btn-auth">Recuperar Clave</button>
+                </form>
+                <p><a href="#" id="back-to-login-from-recovery">Regresar al Login</a></p>
+            </section>
+
+            <!-- BLOQUE D: Gestión Avanzada de Perfil (Solo visible tras autenticación exitosa) -->
+            <section id="profile-section" class="auth-card hidden">
+                <h2>Tu Perfil de Usuario</h2>
+                <div class="avatar-preview-container">
+                    <!-- Imagen de perfil dinámica que lee la URL provista por el usuario -->
+                    <img id="profile-avatar-preview" src="https://via.placeholder.com/100" alt="Avatar" class="avatar-img">
+                </div>
+                <form id="profile-form">
+                    <label for="profile-name">Nombre Completo:</label>
+                    <input type="text" id="profile-name" required placeholder="Tu nombre">
+
+                    <label for="profile-avatar">URL de tu Foto / Avatar:</label>
+                    <input type="url" id="profile-avatar" placeholder="https://enlace-de-tu-imagen.jpg">
+
+                    <label for="profile-address">Dirección de Envío Postal:</label>
+                    <textarea id="profile-address" rows="3" placeholder="Calle, Av, Ciudad, Código Postal..."></textarea>
+
+                    <!-- Botón para guardar las modificaciones del perfil en la base de datos local -->
+                    <button type="submit" class="btn-auth save-btn">Guardar Cambios</button>
+                </form>
+                <hr>
+                <!-- Botón para destruir la sesión activa en SessionStorage -->
+                <button id="btn-logout" class="btn-logout">Cerrar Sesión Activa</button>
+            </section>
+
+        </main>
+
+        <!-- Compartición del mismo archivo de lógica JavaScript global -->
+        <script src="script.js"></script>
+    </body>
+</html>
