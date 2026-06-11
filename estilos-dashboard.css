@@ -347,7 +347,13 @@ body {
     margin-bottom: 15px; /* Margen */
 }
 
-.star-rating input { display: none; } /* Esconde los botones de opción nativos */
+/* Esconde los botones de opción nativos */
+.star-rating input { 
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+} 
 
 .star-rating label {
     font-size: 1.5rem; /* Estrellas grandes interactiva */

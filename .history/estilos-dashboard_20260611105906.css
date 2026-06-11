@@ -1,0 +1,385 @@
+/* ==========================================================================
+   CONFIGURACIÓN DE VARIABLES Y TEMAS DE USUARIO
+   ========================================================================== */
+
+:root {
+    --bg-dashboard: #f7fafc; /* Fondo general de la interfaz del cliente */
+    --bg-paneles: #ffffff; /* Fondo para barras laterales, tarjetas y modales */
+    --texto-primario: #2d3748; /* Texto de alta densidad informativa */
+    --texto-atenuado: #718096; /* Letras grises para información secundaria */
+    --acento-cliente: #319795; /* Color verde turquesa corporativo para la vista cliente */
+    --acento-hover: #2c7a7b; /* Tonalidad oscura para interacciones */
+    --bordes: #e2e8f0; /* Color estándar para líneas estructurales */
+    --sombra-panel: rgba(0, 0, 0, 0.05); /* Sombra difuminada para superposición */
+    --sombra-modal: rgba(0, 0, 0, 0.25); /* Oscurecimiento perimetral para modales */
+}
+
+[data-theme="dark"] {
+    --bg-dashboard: #1a202c; /* Fondo oscuro absoluto */
+    --bg-paneles: #2d3748; /* Bloques en color gris pizarra */
+    --texto-primario: #f7fafc; /* Texto claro refractario */
+    --texto-atenuado: #a0aec0; /* Gris suave para subtítulos */
+    --acento-cliente: #4fd1c5; /* Turquesa brillante de alta visibilidad */
+    --acento-hover: #38b2ac; /* Tonalidad interactiva en modo oscuro */
+    --bordes: #4a5568; /* Bordes oscuros integrados */
+    --sombra-panel: rgba(0, 0, 0, 0.3); /* Sombra endurecida */
+}
+
+/* Reset general responsivo */
+* {
+    margin: 0; /* Remueve márgenes heredados */
+    padding: 0; /* Remueve espaciados internos heredados */
+    box-sizing: border-box; /* Incluye rellenos y bordes en los tamaños de caja */
+}
+
+body {
+    background-color: var(--bg-dashboard); /* Color reactivo de fondo */
+    color: var(--texto-primario); /* Color reactivo de letra */
+    font-family: system-ui, -apple-system, sans-serif; /* Tipografía limpia nativa */
+    min-height: 100vh; /* Cobertura completa del alto de la pantalla */
+    transition: background-color 0.2s, color 0.2s; /* Transición suave de cambio de tema */
+}
+
+/* ==========================================================================
+   BARRA SUPERIOR GLOBAL Y HEADER PRINCIPAL
+   ========================================================================== */
+
+#top-bar {
+    display: flex; /* Distribución en línea */
+    justify-content: space-between; /* Elementos fijados a los extremos */
+    align-items: center; /* Centrado vertical */
+    padding: 8px 3%; /* Relleno perimetral compacto */
+    background-color: var(--bg-paneles); /* Fondo del panel superior */
+    border-bottom: 1px solid var(--bordes); /* Delimitador inferior */
+}
+
+.badge-online { color: #38a169; font-weight: bold; } /* Estado conectado */
+.badge-offline { color: #e53e3e; font-weight: bold; } /* Estado desconectado */
+
+.btn-theme {
+    padding: 4px 10px; /* Tamaño del botón */
+    background-color: var(--bg-dashboard); /* Fondo alternativo */
+    color: var(--texto-primario); /* Letras reactivas */
+    border: 1px solid var(--bordes); /* Borde */
+    border-radius: 4px; /* Esquinas suavizadas */
+    cursor: pointer; /* Mano interactiva */
+}
+
+.main-header {
+    display: flex; /* Flexbox */
+    justify-content: space-between; /* Separación horizontal */
+    align-items: center; /* Alineación vertical */
+    padding: 15px 3%; /* Relleno interno */
+    background-color: var(--bg-paneles); /* Fondo */
+    border-bottom: 2px solid var(--acento-cliente); /* Barra de acento inferior del cliente */
+}
+
+.brand {
+    font-size: 1.3rem; /* Tamaño de marca */
+    font-weight: bold; /* Letra ancha */
+    color: var(--acento-cliente); /* Color de acento */
+}
+
+.nav-links {
+    display: flex; /* Elementos alineados horizontalmente */
+    align-items: center; /* Centrado */
+    gap: 15px; /* Separación interna entre saludo y botón */
+}
+
+.btn-logout-nav {
+    padding: 6px 12px; /* Margen táctil */
+    background-color: transparent; /* Fondo transparente */
+    color: var(--texto-atenuado); /* Color sutil */
+    border: 1px solid var(--bordes); /* Delimitador */
+    border-radius: 4px; /* Redondeado */
+    cursor: pointer; /* Cursor */
+}
+
+.btn-logout-nav:hover {
+    color: #e53e3e; /* Al pasar el mouse cambia a color de alerta rojo */
+    border-color: #e53e3e; /* Borde rojo */
+}
+
+/* ==========================================================================
+   DISEÑO ESTRUCTURAL (DASHBOARD LAYOUT) Y FILTROS
+   ========================================================================== */
+
+.dashboard-layout {
+    display: grid; /* Activa la grilla global de tres columnas */
+    grid-template-columns: 240px 1fr 300px; /* Anchos fijos para laterales y el centro flexible */
+    gap: 20px; /* Separación entre las columnas */
+    padding: 20px 3%; /* Relleno externo */
+}
+
+/* Responsive: Colapsa a una columna en pantallas de móviles o tablets */
+@media (max-width: 1024px) {
+    .dashboard-layout {
+        grid-template-columns: 1fr; /* Todo el ancho para cada sección */
+    }
+}
+
+.filters-sidebar, .cart-sidebar {
+    background-color: var(--bg-paneles); /* Fondo */
+    padding: 20px; /* Relleno */
+    border-radius: 8px; /* Redondeado */
+    border: 1px solid var(--bordes); /* Borde */
+    box-shadow: 0 4px 6px var(--sombra-panel); /* Profundidad */
+    align-self: start; /* Evita estiramiento vertical innecesario */
+}
+
+.filters-sidebar h3, .cart-sidebar h3 {
+    margin-bottom: 15px; /* Distancia con el contenido inferior */
+    border-bottom: 1px solid var(--bordes); /* Subrayado divisor */
+    padding-bottom: 5px; /* Margen interno inferior */
+}
+
+.filter-group {
+    display: flex; /* Flexbox */
+    flex-direction: column; /* Apilado vertical */
+    margin-bottom: 15px; /* Separación entre bloques de filtros */
+}
+
+.filter-group label {
+    margin-bottom: 6px; /* Distancia con el control */
+    font-size: 0.85rem; /* Tamaño compacto */
+    font-weight: 500; /* Resalta etiqueta */
+}
+
+.filter-group input[type="text"], .filter-group select {
+    padding: 8px; /* Tamaño del campo */
+    border: 1px solid var(--bordes); /* Borde */
+    border-radius: 4px; /* Redondeado */
+    background-color: var(--bg-dashboard); /* Fondo */
+    color: var(--texto-primario); /* Texto */
+}
+
+/* ==========================================================================
+   CATÁLOGO CENTRAL Y TARJETAS DE PRODUCTOS
+   ========================================================================== */
+
+.catalog-section h2 {
+    margin-bottom: 15px; /* Separación con la grilla */
+}
+
+.products-grid {
+    display: grid; /* Cuadrícula */
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* Autoajuste de columnas según ancho */
+    gap: 20px; /* Separación entre tarjetas */
+}
+
+.product-card {
+    background-color: var(--bg-paneles); /* Fondo */
+    border: 1px solid var(--bordes); /* Borde */
+    border-radius: 8px; /* Redondeado */
+    padding: 15px; /* Relleno */
+    text-align: center; /* Centrado de contenidos */
+    display: flex; /* Flexbox */
+    flex-direction: column; /* Apilado */
+    justify-content: space-between; /* Distribución simétrica */
+    box-shadow: 0 2px 4px var(--sombra-panel); /* Sombra */
+}
+
+.prod-img {
+    height: 120px; /* Altura fija para uniformidad visual */
+    object-fit: contain; /* Ajusta la imagen sin recortar */
+    margin-bottom: 10px; /* Margen inferior */
+    background-color: #fff; /* Fondo blanco de resguardo para imágenes de la API */
+    padding: 5px; /* Margen interno */
+    border-radius: 4px; /* Redondeado */
+    cursor: pointer; /* Indica que se puede hacer clic para ver detalle */
+}
+
+.product-card h4 {
+    font-size: 0.9rem; /* Letra compacta */
+    margin-bottom: 8px; /* Separación */
+    white-space: nowrap; /* Fuerza una línea */
+    overflow: hidden; /* Oculta excedentes */
+    text-overflow: ellipsis; /* Puntos suspensivos en textos largos */
+}
+
+.product-rating {
+    color: #ffb100; /* Color dorado para las estrellas */
+    font-size: 0.85rem; /* Compacto */
+    margin-bottom: 8px; /* Margen */
+}
+
+.product-card .price {
+    font-size: 1.1rem; /* Costo destacado */
+    font-weight: bold; /* Letra ancha */
+    color: var(--acento-cliente); /* Color verde/turquesa */
+    margin-bottom: 10px; /* Margen */
+}
+
+.btn-add-cart {
+    padding: 8px; /* Relleno */
+    background-color: var(--acento-cliente); /* Color principal */
+    color: #ffffff; /* Letras blancas */
+    border: none; /* Sin bordes */
+    border-radius: 4px; /* Redondeado */
+    font-weight: bold; /* Resaltado */
+    cursor: pointer; /* Cursor */
+    font-size: 0.85rem; /* Compacto */
+}
+
+.btn-add-cart:hover {
+    background-color: var(--acento-hover); /* Oscurece al pasar el mouse */
+}
+
+/* ==========================================================================
+   CARRITO DE COMPRAS INTERACTIVO
+   ========================================================================== */
+
+.cart-list {
+    list-style: none; /* Remueve los puntos nativos de la lista ul */
+    max-height: 300px; /* Altura máxima con scroll integrado */
+    overflow-y: auto; /* Activa scroll vertical si excede el tamaño */
+    margin-bottom: 15px; /* Separación inferior */
+}
+
+.cart-item {
+    display: flex; /* Organización lineal */
+    justify-content: space-between; /* Distribuye extremos */
+    align-items: center; /* Centrado vertical */
+    padding: 8px 0; /* Separación vertical */
+    border-bottom: 1px solid var(--bordes); /* Separador inferior */
+    font-size: 0.85rem; /* Tamaño compacto */
+}
+
+.cart-item-actions button {
+    padding: 2px 6px; /* Botones pequeños para acciones del carrito (+ / - / 🗑️) */
+    margin-left: 2px; /* Margen entre botones */
+    cursor: pointer; /* Mano */
+}
+
+.cart-summary {
+    border-top: 2px dashed var(--bordes); /* Línea de corte estética */
+    padding-top: 10px; /* Margen superior */
+}
+
+.summary-row {
+    display: flex; /* Flexbox */
+    justify-content: space-between; /* Separación a extremos */
+    margin-bottom: 6px; /* Margen inferior */
+    font-size: 0.9rem; /* Letra */
+}
+
+.summary-row.total {
+    font-weight: bold; /* Resalta el total */
+    font-size: 1.1rem; /* Letra más grande */
+    color: var(--acento-cliente); /* Color destacado */
+    margin-bottom: 15px; /* Margen inferior */
+}
+
+.btn-checkout {
+    width: 100%; /* Ocupa todo el ancho */
+    padding: 10px; /* Relleno táctil */
+    background-color: #3182ce; /* Color azul de flujo financiero */
+    color: white; /* Texto blanco */
+    border: none; /* Sin borde */
+    border-radius: 4px; /* Redondeado */
+    font-weight: bold; /* Resaltado */
+    cursor: pointer; /* Cursor */
+}
+
+.btn-checkout:disabled {
+    background-color: var(--bordes); /* Gris si está apagado */
+    color: var(--texto-atenuado); /* Texto apagado */
+    cursor: not-allowed; /* Símbolo de prohibido al pasar mouse */
+}
+
+/* ==========================================================================
+   ESTRUCTURAS DE MODALES INTERACTIVOS (PASARELA Y DETALLES)
+   ========================================================================== */
+
+.modal {
+    position: fixed; /* Fijado absoluto sobre la pantalla completa */
+    top: 0; left: 0; /* Esquina superior izquierda */
+    width: 100%; height: 100%; /* Cobertura completa */
+    background-color: var(--sombra-modal); /* Capa translúcida oscura */
+    display: flex; /* Flexbox para centrado del cuadro interno */
+    justify-content: center; /* Centrado horizontal */
+    align-items: center; /* Centrado vertical */
+    z-index: 1000; /* Asegura superposición absoluta por encima de todo */
+}
+
+.modal-content {
+    background-color: var(--bg-paneles); /* Fondo del panel del modal */
+    padding: 30px; /* Relleno interno */
+    border-radius: 10px; /* Redondeado */
+    width: 100%; /* Flexible */
+    max-width: 500px; /* Ancho máximo físico */
+    border: 1px solid var(--bordes); /* Delimitador */
+    position: relative; /* Para posicionamiento del botón cerrar */
+}
+
+.close-modal {
+    position: absolute; /* Posicionamiento libre interno */
+    top: 15px; right: 20px; /* Esquina superior derecha */
+    font-size: 1.5rem; /* Tamaño grande de la 'X' */
+    cursor: pointer; /* Mano */
+}
+
+.form-row {
+    display: flex; /* Dos columnas en la misma fila */
+    gap: 15px; /* Separación horizontal */
+}
+
+.form-col {
+    flex: 1; /* Distribución equitativa de ancho */
+}
+
+.btn-submit-order, .btn-submit-review {
+    width: 100%; /* Ancho completo */
+    padding: 12px; /* Relleno */
+    background-color: #38a169; /* Verde de éxito para compras y envíos */
+    color: white; /* Texto */
+    border: none; border-radius: 4px; /* Configuración básica */
+    font-weight: bold; cursor: pointer; /* Resaltado */
+    margin-top: 10px; /* Margen superior */
+}
+
+/* Sistema de feedback e inyección de estrellas */
+.star-rating {
+    display: flex; /* Dirección flex */
+    flex-direction: row-reverse; /* Invierte el orden para el truco CSS de hover */
+    justify-content: flex-end; /* Alineación a la izquierda */
+    gap: 5px; /* Separación */
+    margin-bottom: 15px; /* Margen */
+}
+
+/* Esconde los botones de opción nativos */
+.star-rating input { 
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+} 
+
+.star-rating label {
+    font-size: 1.5rem; /* Estrellas grandes interactiva */
+    color: var(--bordes); /* Gris apagado por defecto */
+    cursor: pointer; /* Mano */
+    margin: 0; /* Reseteo */
+}
+
+/* Enciende las estrellas seleccionadas y sus antecesoras */
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: #ffb100; /* Color dorado brillante */
+}
+
+.reviews-list {
+    max-height: 150px; /* Caja compacta con scroll */
+    overflow-y: auto; /* Scroll vertical activado */
+    margin: 15px 0; /* Separación vertical */
+    border: 1px solid var(--bordes); /* Contenedor */
+    padding: 10px; border-radius: 4px; /* Relleno */
+    background-color: var(--bg-dashboard); /* Fondo integrado */
+}
+
+.review-item {
+    font-size: 0.85rem; /* Compacto */
+    border-bottom: 1px dashed var(--bordes); /* Separación interna */
+    padding-bottom: 5px; margin-bottom: 5px; /* Separación */
+}

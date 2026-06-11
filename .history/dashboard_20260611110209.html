@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>TiendaNativa - Catálogo y Carrito</title>
+    <link rel="stylesheet" href="estilos-dashboard.css">
+</head>
+<body>
+
+    <div id="top-bar">
+        <span id="network-indicator" class="badge-online">Verificando conexión...</span>
+        <button id="theme-toggle" class="btn-theme">🌓 Cambiar Modo</button>
+    </div>
+
+    <header class="main-header">
+        <div class="brand">🚀 Panel de Clientes</div>
+        <nav class="nav-links">
+            <span id="welcome-user">Cargando usuario...</span> <button id="btn-logout" class="btn-logout-nav">Cerrar Sesión</button> </nav>
+    </header>
+
+    <div class="dashboard-layout">
+        
+        <aside class="filters-sidebar">
+            <h3>Filtrar Productos</h3>
+            
+            <div class="filter-group">
+                <label for="search-input">Buscar por Nombre:</label>
+                <input type="text" id="search-input" placeholder="Ej. Camiseta, Reloj...">
+            </div>
+
+            <div class="filter-group">
+                <label for="category-filter">Categoría:</label>
+                <select id="category-filter">
+                    <option value="all">Todas las categorías</option>
+                    <option value="electronics">Electrónica</option>
+                    <option value="jewelery">Joyería</option>
+                    <option value="men's clothing">Ropa de Hombre</option>
+                    <option value="women's clothing">Ropa de Mujer</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="price-filter">Precio Máximo: <span id="price-value">$1000</span></label>
+                <input type="range" id="price-filter" min="0" max="1000" value="1000" step="10">
+            </div>
+        </aside>
+
+        <main class="catalog-section">
+            <h2>Nuestros Productos</h2>
+            <div id="catalog-container" class="products-grid"></div>
+        </main>
+
+        <aside class="cart-sidebar">
+            <h3>Tu Carrito</h3>
+            <ul id="cart-items" class="cart-list"></ul>
+            
+            <div class="cart-summary">
+                <div class="summary-row"><span>Subtotal:</span> <span id="cart-subtotal">$0.00</span></div>
+                <div class="summary-row total"><span>Total:</span> <span id="cart-total">$0.00</span></div>
+                <button id="btn-checkout" class="btn-checkout" disabled>Proceder al Checkout</button>
+            </div>
+        </aside>
+    </div>
+
+    <div id="checkout-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal" id="close-checkout">&times;</span>
+            <h2>Pasarela de Pago Segura</h2>
+            <p>Ingresa los datos de tu tarjeta de crédito/débito para procesar la orden.</p>
+            
+            <form id="checkout-form">
+                <label for="card-name">Nombre del Tarjetahabiente:</label>
+                <input type="text" id="card-name" required placeholder="Juan Pérez">
+
+                <label for="card-number">Número de Tarjeta:</label>
+                <input type="text" id="card-number" required maxlength="16" placeholder="4152369874125632">
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="card-expiry">Vencimiento (MM/AA):</label>
+                        <input type="text" id="card-expiry" required maxlength="5" placeholder="12/28">
+                    </div>
+                    <div class="form-col">
+                        <label for="card-cvv">Código CVV:</label>
+                        <input type="password" id="card-cvv" required maxlength="3" placeholder="123">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit-order">Finalizar e Imprimir Orden</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="feedback-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal" id="close-feedback">&times;</span>
+            <div id="modal-product-info"></div> <hr>
+            
+            <h3>Reseñas de la Comunidad</h3>
+            <div id="reviews-container" class="reviews-list"></div>
+            
+            <form id="feedback-form" class="feedback-entry">
+                <input type="hidden" id="feedback-product-id"> <label>Tu Calificación:</label>
+                <div class="star-rating">
+                    <input type="radio" name="stars" id="star5" value="5" required><label for="star5">★</label>
+                    <input type="radio" name="stars" id="star4" value="4"><label for="star4">★</label>
+                    <input type="radio" name="stars" id="star3" value="3"><label for="star3">★</label>
+                    <input type="radio" name="stars" id="star2" value="2"><label for="star2">★</label>
+                    <input type="radio" name="stars" id="star1" value="1"><label for="star1">★</label>
+                </div>
+
+                <label for="feedback-comment">Comentario Escrito:</label>
+                <textarea id="feedback-comment" rows="3" required placeholder="Escribe tu opinión sobre el producto..."></textarea>
+                
+                <button type="submit" class="btn-submit-review">Publicar Reseña</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="peticiones-navegador.js"></script>
+</body>
+</html>

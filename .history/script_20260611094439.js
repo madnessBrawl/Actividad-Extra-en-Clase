@@ -51,7 +51,7 @@ function initConnectivityMonitor() {
 // Registro del Service Worker
 function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js')
+        navigator.serviceWorker.register('./peticiones-navegador.js')
             .then(() => console.log('Service Worker registrado con éxito.'))
             .catch(err => console.error('Error al registrar Service Worker:', err));
     }

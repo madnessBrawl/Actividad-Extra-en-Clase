@@ -1,0 +1,129 @@
+<!DOCTYPE html> <!-- landing page -->
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>E-Commerce Offline - Inicio</title>
+        <!-- Vinculación con los estilos específicos de la Landing Page -->
+        <link rel="stylesheet" href="estilos.css">
+    </head>
+    <body>
+
+        <!-- Marco superior dinámico: Indicador de red y utilidades globales -->
+        <div id="top-bar">
+            <!-- Indicador dinámico visual de estado Online/Offline -->
+            <span id="network-indicator" class="badge-online">Verificando conexión...</span>
+            <!-- Botón global para alternar entre Modo Día y Noche -->
+            <button id="theme-toggle" class="btn-theme">Cambiar Modo</button>
+        </div>
+
+        <!-- Encabezado principal de navegación -->
+        <header>
+            <div class="logo">TiendaNativa</div>
+            <nav>
+                <!-- Enlace directo para acceder al sistema de autenticación -->
+                <a href="inicio-sesion.html" class="btn-nav">Iniciar Sesión / Registro</a>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Sección 1: Banner Principal (Hero de Alto Impacto) -->
+            <section class="hero-banner">
+                <div class="hero-content">
+                    <!-- Título persuasivo comercial -->
+                    <h1>Compra sin límites, donde sea y cuando sea</h1>
+                    <p>Explora nuestro catálogo exclusivo con o sin conexión a internet.</p>
+                    <!-- Botón de llamado a la acción (CTA) hacia el catálogo del cliente -->
+                    <a href="dashboard.html" class="btn-cta">Ver Productos</a>
+                </div>
+            </section>
+
+            <hr>
+
+            <!-- Sección 2: Pilares y Beneficios de la tienda -->
+            <section class="benefits-grid">
+                <h2>¿Por qué elegirnos?</h2>
+                <div class="grid-container">
+                    <!-- Beneficio 1 -->
+                    <div class="benefit-card">
+                        <span class="icon">🔌</span>
+                        <h3>Modo Offline Completo</h3>
+                        <p>Sigue navegando y comprando incluso si te quedas sin señal.</p>
+                    </div>
+                    <!-- Beneficio 2 -->
+                    <div class="benefit-card">
+                        <span class="icon">⚡</span>
+                        <h3>Experiencia Fluida</h3>
+                        <p>Optimizado perfectamente para smartphones y ordenadores.</p>
+                    </div>
+                    <!-- Beneficio 3 -->
+                    <div class="benefit-card">
+                        <span class="icon">🛡️</span>
+                        <h3>Garantía Segura</h3>
+                        <p>Tus compras se sincronizan automáticamente al recuperar la red.</p>
+                    </div>
+                </div>
+            </section>
+
+            <hr>
+
+            <!-- Sección 3: Productos Destacados (Poblado dinámicamente mediante JS) -->
+            <section class="featured-products">
+                <h2>Productos Destacados</h2>
+                <p>Las mejores calificaciones de nuestra comunidad</p>
+                <!-- Contenedor donde script.js inyectará las 3-4 tarjetas de productos -->
+                <div id="featured-container" class="products-mini-grid"></div>
+            </section>
+
+            <hr>
+
+            <!-- Sección 4: Testimonios y Reseñas Simuladas -->
+            <section class="testimonials">
+                <h2>Opiniones de nuestros clientes</h2>
+                <div class="testimonials-container">
+                    <!-- Testimonio 1 -->
+                    <blockquote class="testimonial-card">
+                        <p>"Me quedé sin internet en el metro y pude terminar mi carrito de compras sin problemas. ¡Increíble!"</p>
+                        <cite>- Carlos M.</cite>
+                    </blockquote>
+                    <!-- Testimonio 2 -->
+                    <blockquote class="testimonial-card">
+                        <p>"La velocidad de la interfaz en el móvil es fantástica. Se nota que es 100% nativa."</p>
+                        <cite>- Laura G.</cite>
+                    </blockquote>
+                </div>
+            </section>
+
+            <hr>
+
+            <!-- Sección 5: Formulario de Suscripción al Newsletter -->
+            <section class="newsletter">
+                <h2>Suscripción al Newsletter</h2>
+                <p>Recibe ofertas exclusivas directamente en tu bandeja de entrada.</p>
+                <form id="newsletter-form">
+                    <!-- Campo para capturar el correo electrónico -->
+                    <input type="email" id="news-email" placeholder="Tu correo electrónico" required>
+                    <!-- Botón para procesar la suscripción -->
+                    <button type="submit" class="btn-submit">Suscribirme</button>
+                </form>
+            </section>
+        </main>
+
+        <!-- Pie de página con enlaces institucionales -->
+        <footer>
+            <div class="footer-links">
+                <a href="#">Políticas de Privacidad</a>
+                <a href="#">Términos de Servicio</a>
+            </div>
+            <div class="social-mock">
+                <!-- Enlaces simulados a redes sociales -->
+                <span>Facebook</span> | <span>Instagram</span> | <span>X (Twitter)</span>
+            </div>
+            <p>&copy; 2026 TiendaNativa. Proyecto Front-End Académico.</p>
+        </footer>
+
+        <!-- Archivo lógico único encargado de dar vida a los componentes -->
+        <script src="script.js"></script>
+        <script src="peticiones-navegador.js"></script>
+    </body>
+</html>
