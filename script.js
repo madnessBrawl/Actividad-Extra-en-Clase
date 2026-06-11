@@ -126,3 +126,280 @@ function processOfflineQueue() {
         localStorage.removeItem('offline_orders'); // Limpia la cola una vez procesada
     }
 }
+
+// ==========================================
+// LÓGICA DE AUTENTICACIÓN Y ROLES
+// ==========================================
+
+function initAuthPage() {
+    // Redirección si ya está logueado
+    if (sessionStorage.getItem('activeUser')) {
+        redirectByRole(sessionStorage.getItem('userRole'));
+        return;
+    }
+
+    const loginForm = document.getElementById('login-form'); // Formulario de login
+    const registerForm = document.getElementById('register-form'); // Formulario de registro
+
+    // Evento de Registro de Usuario
+    if (registerForm) {
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('reg-email').value; // Email ingresado
+            const password = document.getElementById('reg-password').value; // Contraseña ingresada
+            const role = document.getElementById('reg-role').value; // Rol seleccionado (client/admin)
+
+            let users = JSON.parse(localStorage.getItem('users')) || []; // Obtener usuarios existentes
+            
+            // Validar si el usuario ya existe
+            if (users.find(u => u.email === email)) {
+                alert('El usuario ya está registrado.');
+                return;
+            }
+
+            // Guardar nuevo usuario con perfil inicial simulado
+            users.push({ email, password, role, name: 'Usuario Nuevo', avatar: '', address: '' });
+            localStorage.setItem('users', JSON.stringify(users)); // Guardar en BD local
+            alert('Registro exitoso. Ya puedes iniciar sesión.');
+            registerForm.reset(); // Limpiar campos
+        });
+    }
+
+    // Evento de Inicio de Sesión
+    if (loginForm) {
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value; // Email de login
+            const password = document.getElementById('login-password').value; // Contraseña de login
+
+            const users = JSON.parse(localStorage.getItem('users')) || []; // Cargar usuarios de BD
+            const user = users.find(u => u.email === email && u.password === password); // Buscar coincidencia
+
+            if (user) {
+                // Iniciar sesión simulada
+                sessionStorage.setItem('activeUser', user.email); // Guarda email en sesión
+                sessionStorage.setItem('userRole', user.role); // Guarda rol en sesión
+                redirectByRole(user.role); // Redireccionar según corresponda
+            } else {
+                alert('Credenciales incorrectas.');
+            }
+        });
+    }
+}
+
+// Direccionamiento seguro por roles
+function redirectByRole(role) {
+    if (role === 'admin') {
+        window.location.href = 'administracion.html'; // Redirige a vista Admin
+    } else {
+        window.location.href = 'dashboard.html'; // Redirige a catálogo Cliente
+    }
+}
+
+// Guardián de seguridad (Ejecutar al inicio de las páginas restringidas)
+function checkAccessGuard(requiredRole) {
+    const currentRole = sessionStorage.getItem('userRole'); // Obtener rol actual
+    if (!currentRole || currentRole !== requiredRole) {
+        alert('Acceso no autorizado.');
+        window.location.href = 'index.html'; // Desalojar a la página de inicio
+    }
+}
+
+// ==========================================
+// LÓGICA DEL CLIENTE: CATÁLOGO Y CARRITO
+// ==========================================
+
+let cart = JSON.parse(sessionStorage.getItem('cart')) || []; // Estado local del carrito
+
+function initDashboardPage() {
+    checkAccessGuard('client'); // Proteger vista cliente
+    renderCatalog(AppState.products); // Render inicial de productos
+    setupFilters(); // Inicializar buscadores y selectores
+    renderCart(); // Render inicial del carrito
+}
+
+// Renderizar las tarjetas de productos
+function renderCatalog(productsToDisplay) {
+    const container = document.getElementById('catalog-container'); // Contenedor HTML
+    if (!container) return;
+    container.innerHTML = ''; // Limpiar contenedor
+
+    productsToDisplay.forEach(prod => {
+        const card = document.createElement('div'); // Crear tarjeta
+        card.className = 'product-card'; // Clase de estilos
+        card.innerHTML = `
+            <img src="${prod.image}" alt="${prod.title}" class="prod-img"> <!-- Imagen del producto -->
+            <h3>${prod.title}</h3> <!-- Título -->
+            <p class="price">$${prod.price}</p> <!-- Precio -->
+            <button onclick="addToCart(${prod.id})">Agregar al Carrito</button> <!-- Acción agregar -->
+        `;
+        container.appendChild(card); // Inyectar tarjeta en el DOM
+    });
+}
+
+// Configuración de Filtros (Buscador, Categoría y Rango de Precios)
+function setupFilters() {
+    const searchInput = document.getElementById('search-input'); // Buscador de texto
+    const categorySelect = document.getElementById('category-filter'); // Filtro de categoría
+    const priceRange = document.getElementById('price-filter'); // Rango de precio máximo
+
+    const filterAction = () => {
+        const text = searchInput.value.toLowerCase(); // Texto a buscar
+        const cat = categorySelect.value; // Categoría seleccionada
+        const maxPrice = parseFloat(priceRange.value) || Infinity; // Precio tope
+
+        // Filtrar el arreglo global de productos
+        const filtered = AppState.products.filter(p => {
+            const matchesText = p.title.toLowerCase().includes(text);
+            const matchesCat = cat === 'all' || p.category === cat;
+            const matchesPrice = p.price <= maxPrice;
+            return matchesText && matchesCat && matchesPrice;
+        });
+        renderCatalog(filtered); // Re-renderizar catálogo filtrado
+    };
+
+    if(searchInput) searchInput.addEventListener('input', filterAction);
+    if(categorySelect) categorySelect.addEventListener('change', filterAction);
+    if(priceRange) priceRange.addEventListener('input', filterAction);
+}
+
+// ==========================================
+// OPERACIONES DEL CARRITO
+// ==========================================
+
+function addToCart(id) {
+    const product = AppState.products.find(p => p.id === id); // Localizar producto
+    const itemInCart = cart.find(item => item.id === id); // Comprobar si ya existe
+
+    if (itemInCart) {
+        itemInCart.quantity += 1; // Clonar/Incrementar cantidad si ya existe
+    } else {
+        cart.push({ ...product, quantity: 1 }); // Añadir nuevo registro
+    }
+    updateCartState();
+}
+
+function changeQuantity(id, amount) {
+    const item = cart.find(item => item.id === id);
+    if (!item) return;
+
+    item.quantity += amount; // Sumar o restar la cantidad provista
+    if (item.quantity <= 0) {
+        cart = cart.filter(item => item.id !== id); // Eliminar si llega a cero
+    }
+    updateCartState();
+}
+
+function updateCartState() {
+    sessionStorage.setItem('cart', JSON.stringify(cart)); // Persistencia de sesión
+    renderCart(); // Actualizar interfaz
+}
+
+// Calcular montos y pintar el carrito en pantalla
+function renderCart() {
+    const cartContainer = document.getElementById('cart-items'); // Contenedor del carrito
+    if (!cartContainer) return;
+    cartContainer.innerHTML = '';
+
+    let subtotal = 0; // Acumulador del costo
+
+    cart.forEach(item => {
+        subtotal += item.price * item.quantity; // Multiplicación de costo por unidad
+        const li = document.createElement('li'); // Fila del producto
+        li.innerHTML = `
+            <span>${item.title} (x${item.quantity})</span> <!-- Info -->
+            <button onclick="changeQuantity(${item.id}, 1)">+</button> <!-- Clonar -->
+            <button onclick="changeQuantity(${item.id}, -1)">-</button> <!-- Restar -->
+            <button onclick="changeQuantity(${item.id}, -${item.quantity})">🗑️</button> <!-- Eliminar -->
+        `;
+        cartContainer.appendChild(li);
+    });
+
+    // Mostrar cálculos automáticos
+    document.getElementById('cart-total').textContent = `$${subtotal.toFixed(2)}`;
+}
+
+// ==========================================
+// LÓGICA DEL ADMINISTRADOR (CRUD INVENTARIO)
+// ==========================================
+
+function initAdminPage() {
+    checkAccessGuard('admin'); // Validar credenciales de administrador
+    renderAdminTable(); // Mostrar tabla de control
+    setupCRUDForm(); // Activar los oyentes del formulario de edición
+}
+
+// Renderizado de tabla de inventario
+function renderAdminTable() {
+    const tableBody = document.getElementById('admin-table-body'); // Cuerpo de tabla HTML
+    if (!tableBody) return;
+    tableBody.innerHTML = '';
+
+    AppState.products.forEach(prod => {
+        const row = document.createElement('tr'); // Crear fila
+        row.innerHTML = `
+            <td>${prod.id}</td> <!-- ID único -->
+            <td><img src="${prod.image}" width="40"></td> <!-- Miniatura -->
+            <td>${prod.title}</td> <!-- Título -->
+            <td>$${prod.price}</td> <!-- Precio -->
+            <td>
+                <button onclick="loadProductIntoForm(${prod.id})">Editar</button> <!-- Cargar para Update -->
+                <button onclick="deleteProduct(${prod.id})">Eliminar</button> <!-- Destruir registro -->
+            </td>
+        `;
+        tableBody.appendChild(row);
+    });
+}
+
+// Eliminar un producto del inventario local
+function deleteProduct(id) {
+    if (confirm('¿Seguro que deseas eliminar este producto?')) {
+        AppState.products = AppState.products.filter(p => p.id !== id); // Excluir producto
+        localStorage.setItem('local_products', JSON.stringify(AppState.products)); // Guardar cambios en BD
+        renderAdminTable(); // Refrescar tabla visual
+    }
+}
+
+// Crear o Actualizar Producto
+function setupCRUDForm() {
+    const form = document.getElementById('crud-form'); // Capturar formulario admin
+    if (!form) return;
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('prod-id').value; // Campo oculto para saber si es edición
+        const title = document.getElementById('prod-title').value; // Título
+        const price = parseFloat(document.getElementById('prod-price').value); // Precio numérico
+        const category = document.getElementById('prod-category').value; // Categoría
+        const image = document.getElementById('prod-image').value || 'https://via.placeholder.com/150'; // Imagen URL
+
+        if (id) {
+            // OPERACIÓN: UPDATE (Actualizar existente)
+            const index = AppState.products.findIndex(p => p.id === parseInt(id));
+            if (index !== -1) {
+                AppState.products[index] = { ...AppState.products[index], title, price, category, image };
+            }
+        } else {
+            // OPERACIÓN: CREATE (Nuevo producto)
+            const newId = AppState.products.length > 0 ? Math.max(...AppState.products.map(p => p.id)) + 1 : 1; // Generar ID incremental
+            AppState.products.push({ id: newId, title, price, category, image, rating: { rate: 5, count: 0 } });
+        }
+
+        localStorage.setItem('local_products', JSON.stringify(AppState.products)); // Sincronizar localmente
+        renderAdminTable(); // Refrescar vista
+        form.reset(); // Limpiar campos del formulario
+        document.getElementById('prod-id').value = ''; // Resetear indicador de ID
+    });
+}
+
+// Cargar datos en el formulario para iniciar la edición (Read/Prepare Update)
+function loadProductIntoForm(id) {
+    const prod = AppState.products.find(p => p.id === id); // Buscar datos
+    if (!prod) return;
+
+    document.getElementById('prod-id').value = prod.id; // Asignar ID al input oculto
+    document.getElementById('prod-title').value = prod.title; // Mapear título
+    document.getElementById('prod-price').value = prod.price; // Mapear precio
+    document.getElementById('prod-category').value = prod.category; // Mapear categoría
+    document.getElementById('prod-image').value = prod.image; // Mapear imagen URL
+}
